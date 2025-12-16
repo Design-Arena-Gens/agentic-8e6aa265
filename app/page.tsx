@@ -1,0 +1,427 @@
+'use client';
+
+import { useState } from 'react';
+
+export default function Home() {
+  const [email, setEmail] = useState('');
+
+  return (
+    <main className="min-h-screen bg-void-black overflow-x-hidden">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-void-black/80 backdrop-blur-xl border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-gradient-to-br from-prism-yellow to-neon-pink rounded-lg"></div>
+            <span className="text-xl font-bold tracking-tight">PRISM</span>
+          </div>
+          <button className="px-6 py-2.5 bg-prism-yellow text-void-black font-semibold rounded-full hover:bg-prism-yellow/90 transition-all">
+            Sign In
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div className="max-w-5xl mx-auto text-center">
+          {/* AI Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-deep-surface border border-white/10 rounded-full mb-8">
+            <div className="w-2 h-2 bg-cyan-ai rounded-full animate-pulse"></div>
+            <span className="text-sm text-zinc-400 font-medium tracking-wide">AI-POWERED INTELLIGENCE</span>
+          </div>
+
+          {/* Main Headline */}
+          <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-6 leading-[0.95]">
+            Share Photos.
+            <br />
+            <span className="bg-gradient-to-r from-prism-yellow via-neon-pink to-cyan-ai bg-clip-text text-transparent">
+              Not Faces.
+            </span>
+          </h1>
+
+          {/* Subheadline */}
+          <p className="text-xl md:text-2xl text-zinc-400 max-w-3xl mx-auto mb-12 leading-relaxed font-light">
+            The intelligent photo-sharing platform that automatically protects privacy.
+            Share moments without compromising identity.
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+            <button className="w-full sm:w-auto px-8 py-4 bg-prism-yellow text-void-black text-lg font-bold rounded-full hover:bg-prism-yellow/90 transition-all hover:scale-105 shadow-2xl shadow-prism-yellow/20">
+              Start Sharing →
+            </button>
+            <button className="w-full sm:w-auto px-8 py-4 bg-deep-surface border border-white/20 text-white text-lg font-semibold rounded-full hover:bg-white/5 transition-all">
+              Watch Demo
+            </button>
+          </div>
+
+          {/* Hero Visual */}
+          <div className="relative max-w-4xl mx-auto">
+            <div className="relative bg-deep-surface rounded-2xl border border-white/10 overflow-hidden shadow-2xl shadow-cyan-ai/10">
+              {/* Fake Browser Bar */}
+              <div className="bg-void-black border-b border-white/10 px-4 py-3 flex items-center gap-2">
+                <div className="flex gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
+                  <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
+                </div>
+                <div className="flex-1 text-center">
+                  <div className="inline-block px-4 py-1 bg-deep-surface rounded-md text-xs text-zinc-500">
+                    prism.app/gallery
+                  </div>
+                </div>
+              </div>
+
+              {/* Mock Interface */}
+              <div className="p-8 grid grid-cols-3 gap-4">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div key={i} className="relative aspect-square bg-gradient-to-br from-deep-surface to-void-black rounded-xl border border-white/10 overflow-hidden group">
+                    {/* Face ID Blur Effect */}
+                    {[1, 3, 5].includes(i) && (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-16 h-16 rounded-full bg-neon-pink/20 backdrop-blur-2xl border-2 border-neon-pink/50 flex items-center justify-center">
+                          <svg className="w-8 h-8 text-neon-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                          </svg>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* AI Processing Indicator */}
+                    <div className="absolute top-2 right-2 px-2 py-1 bg-cyan-ai/20 backdrop-blur-sm rounded-full border border-cyan-ai/30">
+                      <span className="text-[10px] text-cyan-ai font-bold">AI</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Floating Cards */}
+            <div className="absolute -left-12 top-1/4 hidden lg:block">
+              <div className="bg-deep-surface border border-white/10 rounded-2xl p-4 shadow-xl backdrop-blur-xl">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-gradient-to-br from-cyan-ai to-neon-pink rounded-full"></div>
+                  <div>
+                    <div className="text-sm font-semibold">Face Detection</div>
+                    <div className="text-xs text-zinc-400">99.9% Accuracy</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="absolute -right-12 top-2/3 hidden lg:block">
+              <div className="bg-deep-surface border border-white/10 rounded-2xl p-4 shadow-xl backdrop-blur-xl">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-gradient-to-br from-prism-yellow to-cyan-ai rounded-full"></div>
+                  <div>
+                    <div className="text-sm font-semibold">Auto-Blur</div>
+                    <div className="text-xs text-zinc-400">Real-time AI</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-32 px-6 bg-gradient-to-b from-void-black to-deep-surface">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <h2 className="text-5xl md:text-6xl font-black tracking-tighter mb-6">
+              Privacy-First,
+              <br />
+              <span className="text-prism-yellow">Always.</span>
+            </h2>
+            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+              Advanced AI technology that works invisibly to protect what matters most.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {/* Feature 1 */}
+            <div className="group bg-deep-surface border border-white/10 rounded-2xl p-8 hover:border-prism-yellow/50 transition-all hover:shadow-2xl hover:shadow-prism-yellow/10">
+              <div className="w-14 h-14 bg-gradient-to-br from-neon-pink to-neon-pink/50 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <svg className="w-7 h-7 text-void-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold mb-3 tracking-tight">Intelligent Face Detection</h3>
+              <p className="text-zinc-400 leading-relaxed">
+                Military-grade AI instantly identifies and protects faces in every upload. Zero manual work required.
+              </p>
+            </div>
+
+            {/* Feature 2 */}
+            <div className="group bg-deep-surface border border-white/10 rounded-2xl p-8 hover:border-cyan-ai/50 transition-all hover:shadow-2xl hover:shadow-cyan-ai/10">
+              <div className="w-14 h-14 bg-gradient-to-br from-cyan-ai to-cyan-ai/50 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <svg className="w-7 h-7 text-void-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold mb-3 tracking-tight">Lightning Processing</h3>
+              <p className="text-zinc-400 leading-relaxed">
+                Process thousands of photos in seconds. Our edge AI runs at 60fps for instant privacy protection.
+              </p>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="group bg-deep-surface border border-white/10 rounded-2xl p-8 hover:border-prism-yellow/50 transition-all hover:shadow-2xl hover:shadow-prism-yellow/10">
+              <div className="w-14 h-14 bg-gradient-to-br from-prism-yellow to-prism-yellow/50 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <svg className="w-7 h-7 text-void-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold mb-3 tracking-tight">Zero-Knowledge Security</h3>
+              <p className="text-zinc-400 leading-relaxed">
+                End-to-end encryption means we never see your photos. Your privacy, guaranteed by design.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-32 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <h2 className="text-5xl md:text-6xl font-black tracking-tighter mb-6">
+              Three Steps to
+              <br />
+              <span className="text-cyan-ai">Perfect Privacy.</span>
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Step 1 */}
+            <div className="relative">
+              <div className="absolute -top-4 -left-4 text-8xl font-black text-white/5">01</div>
+              <div className="relative bg-deep-surface border border-white/10 rounded-2xl p-8 h-full">
+                <div className="w-12 h-12 bg-prism-yellow rounded-full flex items-center justify-center mb-6">
+                  <span className="text-void-black font-bold text-xl">1</span>
+                </div>
+                <h3 className="text-2xl font-bold mb-3">Upload</h3>
+                <p className="text-zinc-400">
+                  Drop your photos. Our AI starts working the moment they hit our servers.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 2 */}
+            <div className="relative">
+              <div className="absolute -top-4 -left-4 text-8xl font-black text-white/5">02</div>
+              <div className="relative bg-deep-surface border border-white/10 rounded-2xl p-8 h-full">
+                <div className="w-12 h-12 bg-cyan-ai rounded-full flex items-center justify-center mb-6">
+                  <span className="text-void-black font-bold text-xl">2</span>
+                </div>
+                <h3 className="text-2xl font-bold mb-3">Process</h3>
+                <p className="text-zinc-400">
+                  Advanced neural networks detect and anonymize faces in milliseconds.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="relative">
+              <div className="absolute -top-4 -left-4 text-8xl font-black text-white/5">03</div>
+              <div className="relative bg-deep-surface border border-white/10 rounded-2xl p-8 h-full">
+                <div className="w-12 h-12 bg-neon-pink rounded-full flex items-center justify-center mb-6">
+                  <span className="text-void-black font-bold text-xl">3</span>
+                </div>
+                <h3 className="text-2xl font-bold mb-3">Share</h3>
+                <p className="text-zinc-400">
+                  Post anywhere, share with anyone. Privacy protection travels with your photos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof */}
+      <section className="py-32 px-6 bg-gradient-to-b from-deep-surface to-void-black">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
+              Trusted by Creators
+            </h2>
+            <p className="text-zinc-400 text-lg">Join thousands protecting their digital identity</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Testimonial 1 */}
+            <div className="bg-deep-surface border border-white/10 rounded-2xl p-8">
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <svg key={i} className="w-5 h-5 text-prism-yellow" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              <p className="text-white mb-6 leading-relaxed">
+                "Finally, a platform that gets it. I can share my festival photos without worrying about random people's faces. Game changer."
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-prism-yellow to-neon-pink rounded-full"></div>
+                <div>
+                  <div className="font-semibold">Sarah Chen</div>
+                  <div className="text-sm text-zinc-400">Travel Photographer</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Testimonial 2 */}
+            <div className="bg-deep-surface border border-white/10 rounded-2xl p-8">
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <svg key={i} className="w-5 h-5 text-prism-yellow" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              <p className="text-white mb-6 leading-relaxed">
+                "The AI is scary good. Processes 500 photos in under a minute and never misses a face. This is the future."
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-cyan-ai to-prism-yellow rounded-full"></div>
+                <div>
+                  <div className="font-semibold">Marcus Johnson</div>
+                  <div className="text-sm text-zinc-400">Event Coordinator</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-8 mt-16">
+            <div className="text-center">
+              <div className="text-5xl font-black mb-2 bg-gradient-to-r from-prism-yellow to-cyan-ai bg-clip-text text-transparent">
+                50K+
+              </div>
+              <div className="text-zinc-400 font-medium">Active Users</div>
+            </div>
+            <div className="text-center">
+              <div className="text-5xl font-black mb-2 bg-gradient-to-r from-cyan-ai to-neon-pink bg-clip-text text-transparent">
+                2M+
+              </div>
+              <div className="text-zinc-400 font-medium">Photos Protected</div>
+            </div>
+            <div className="text-center">
+              <div className="text-5xl font-black mb-2 bg-gradient-to-r from-neon-pink to-prism-yellow bg-clip-text text-transparent">
+                99.9%
+              </div>
+              <div className="text-zinc-400 font-medium">Accuracy Rate</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-32 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-5xl md:text-7xl font-black tracking-tighter mb-6">
+            Ready to Share
+            <br />
+            <span className="bg-gradient-to-r from-prism-yellow via-neon-pink to-cyan-ai bg-clip-text text-transparent">
+              Fearlessly?
+            </span>
+          </h2>
+          <p className="text-xl text-zinc-400 mb-12 max-w-2xl mx-auto">
+            Join the privacy revolution. Start protecting your photos in seconds.
+          </p>
+
+          {/* Email Signup */}
+          <div className="max-w-md mx-auto mb-8">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                className="flex-1 px-6 py-4 bg-deep-surface border border-white/20 rounded-full text-white placeholder-zinc-500 focus:outline-none focus:border-prism-yellow transition-all"
+              />
+              <button className="px-8 py-4 bg-prism-yellow text-void-black font-bold rounded-full hover:bg-prism-yellow/90 transition-all hover:scale-105 whitespace-nowrap">
+                Get Started
+              </button>
+            </div>
+          </div>
+
+          <p className="text-sm text-zinc-500">
+            Free forever. No credit card required. Cancel anytime.
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-12 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-4 gap-8 mb-12">
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <div className="w-8 h-8 bg-gradient-to-br from-prism-yellow to-neon-pink rounded-lg"></div>
+                <span className="text-xl font-bold">PRISM</span>
+              </div>
+              <p className="text-sm text-zinc-400">
+                Intelligent photo-sharing for the privacy-conscious generation.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-4">Product</h4>
+              <ul className="space-y-2 text-sm text-zinc-400">
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">Features</a></li>
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">Pricing</a></li>
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">API</a></li>
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">Changelog</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-4">Company</h4>
+              <ul className="space-y-2 text-sm text-zinc-400">
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">About</a></li>
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">Blog</a></li>
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">Careers</a></li>
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">Contact</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-4">Legal</h4>
+              <ul className="space-y-2 text-sm text-zinc-400">
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">Privacy</a></li>
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">Terms</a></li>
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">Security</a></li>
+                <li><a href="#" className="hover:text-prism-yellow transition-colors">GDPR</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-sm text-zinc-500">
+              © 2024 Prism. All rights reserved.
+            </p>
+            <div className="flex gap-6">
+              <a href="#" className="text-zinc-400 hover:text-prism-yellow transition-colors">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                </svg>
+              </a>
+              <a href="#" className="text-zinc-400 hover:text-prism-yellow transition-colors">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
+                </svg>
+              </a>
+              <a href="#" className="text-zinc-400 hover:text-prism-yellow transition-colors">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fillRule="evenodd" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c5.51 0 10-4.48 10-10S17.51 2 12 2zm6.605 4.61a8.502 8.502 0 011.93 5.314c-.281-.054-3.101-.629-5.943-.271-.065-.141-.12-.293-.184-.445a25.416 25.416 0 00-.564-1.236c3.145-1.28 4.577-3.124 4.761-3.362zM12 3.475c2.17 0 4.154.813 5.662 2.148-.152.216-1.443 1.941-4.48 3.08-1.399-2.57-2.95-4.675-3.189-5A8.687 8.687 0 0112 3.475zm-3.633.803a53.896 53.896 0 013.167 4.935c-3.992 1.063-7.517 1.04-7.896 1.04a8.581 8.581 0 014.729-5.975zM3.453 12.01v-.26c.37.01 4.512.065 8.775-1.215.25.477.477.965.694 1.453-.109.033-.228.065-.336.098-4.404 1.42-6.747 5.303-6.942 5.629a8.522 8.522 0 01-2.19-5.705zM12 20.547a8.482 8.482 0 01-5.239-1.8c.152-.315 1.888-3.656 6.703-5.337.022-.01.033-.01.054-.022a35.318 35.318 0 011.823 6.475 8.4 8.4 0 01-3.341.684zm4.761-1.465c-.086-.52-.542-3.015-1.659-6.084 2.679-.423 5.022.271 5.314.369a8.468 8.468 0 01-3.655 5.715z" clipRule="evenodd" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
